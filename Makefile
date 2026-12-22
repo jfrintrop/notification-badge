@@ -1,4 +1,4 @@
-UUID    = notification-badge@local
+UUID    = notification-badge@jfrintrop.github.io
 DOMAIN  = notification-badge
 EXT_DIR = $(HOME)/.local/share/gnome-shell/extensions/$(UUID)
 
