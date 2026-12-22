@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notification Badge – GNOME Shell Extension</title>
+<meta name="description" content="GNOME Shell extension: count of open notifications as a colored badge next to the clock. Live theme/color switching, bilingual (DE/EN).">
+<style>
+  :root {
+    --accent: #ed2939;
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #5c6670;
+    --card: #f6f7f9;
+    --border: #e3e6ea;
+    --code: #eef0f3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1216; --fg: #e8eaed; --muted: #9aa4af;
+      --card: #171b21; --border: #262c34; --code: #1c2128;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  header { text-align: center; padding: 56px 20px 24px; }
+  h1 { font-size: 2.3rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .badge-demo {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 26px; height: 26px; padding: 0 2px; margin-left: 6px;
+    background: var(--accent); color: #fff; border-radius: 999px;
+    font-size: 0.95rem; font-weight: 700; vertical-align: middle;
+  }
+  .tagline { color: var(--muted); font-size: 1.1rem; max-width: 620px; margin: 0 auto 20px; }
+  .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+  .btn {
+    display: inline-block; padding: 10px 18px; border-radius: 8px;
+    text-decoration: none; font-weight: 600; border: 1px solid var(--border);
+    color: var(--fg); background: var(--card); transition: transform .08s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .pills { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 18px 0 0; }
+  .pill { font-size: .8rem; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; }
+  .shot { margin: 32px 0; text-align: center; }
+  .shot img { max-width: 100%; border: 1px solid var(--border); border-radius: 12px; }
+  .langnote { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 8px; }
+  section { padding: 24px 0; border-top: 1px solid var(--border); }
+  h2 { font-size: 1.4rem; margin: 0 0 14px; }
+  h2 .flag { font-size: .95rem; color: var(--muted); font-weight: 500; }
+  ul { padding-left: 1.2em; margin: 0 0 12px; }
+  li { margin: 4px 0; }
+  code, pre { background: var(--code); border-radius: 6px; font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; font-size: .92em; }
+  code { padding: 1px 6px; }
+  pre { padding: 14px 16px; overflow-x: auto; border: 1px solid var(--border); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  @media (max-width: 680px) { .cols { grid-template-columns: 1fr; } }
+  footer { text-align: center; color: var(--muted); padding: 32px 20px 48px; font-size: .9rem; border-top: 1px solid var(--border); }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Notification Badge <span class="badge-demo">3</span></h1>
+    <p class="tagline">
+      Eine GNOME-Shell-Erweiterung, die die Anzahl offener Benachrichtigungen als
+      farbiges Badge neben der Uhr anzeigt – Theme und Farben live umschaltbar.
+    </p>
+    <div class="pills">
+      <span class="pill">GNOME Shell 47–51</span>
+      <span class="pill">Wayland · X11</span>
+      <span class="pill">Deutsch / English</span>
+      <span class="pill">GPL-2.0-or-later</span>
+    </div>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/jfrintrop/notification-badge/releases/tag/v1.0.0">Download 1.0.0</a>
+      <a class="btn" href="https://github.com/jfrintrop/notification-badge">GitHub-Repository</a>
+    </div>
+  </header>
+
+  <div class="shot">
+    <img src="screenshot.png" alt="Badge neben der Uhr in der oberen Leiste / Badge next to the clock in the top bar">
+    <p class="langnote">Die Einstellungen folgen der Systemsprache (Deutsch oder Englisch). · The settings UI follows your system language.</p>
+  </div>
+
+  <div class="cols">
+    <section style="border-top:none">
+      <h2>Funktionen <span class="flag">· Deutsch</span></h2>
+      <ul>
+        <li>Zähler offener Benachrichtigungen neben der Uhr</li>
+        <li>Echte Ziffer: einstellig = Kreis, mehrstellig = Kapsel, ab 100 = <code>99+</code></li>
+        <li>Themes: Rot, Blau, Grün, Orange, Lila, Dunkel, Hell, Umrandet, Nur Zahl</li>
+        <li>„Umrandet“ &amp; „Benutzerdefiniert“ mit eigenen Farben</li>
+        <li>Theme-/Farbwechsel wirkt <strong>sofort</strong> (kein Neustart)</li>
+        <li>Zweisprachige Oberfläche (Deutsch/Englisch)</li>
+      </ul>
+    </section>
+    <section style="border-top:none">
+      <h2>Features <span class="flag">· English</span></h2>
+      <ul>
+        <li>Open-notification counter next to the clock</li>
+        <li>Real digit: single = circle, multi = capsule, <code>99+</code> beyond 100</li>
+        <li>Themes: Red, Blue, Green, Orange, Purple, Dark, Light, Outlined, Number only</li>
+        <li>“Outlined” &amp; “Custom” use your own colors</li>
+        <li>Theme/color changes apply <strong>instantly</strong> (no restart)</li>
+        <li>Bilingual UI (German/English)</li>
+      </ul>
+    </section>
+  </div>
+
+  <section>
+    <h2>Installation</h2>
+    <p>Aus dem Quellcode / from source:</p>
+    <pre>git clone https://github.com/jfrintrop/notification-badge.git
+cd notification-badge
+make link        # Symlink in den Erweiterungsordner / symlink into the extensions dir
+# Unter Wayland einmal ab- und wieder anmelden / log out and back in once on Wayland
+make enable
+make prefs       # Einstellungen öffnen / open settings</pre>
+    <p>
+      Oder das <a href="https://github.com/jfrintrop/notification-badge/releases/tag/v1.0.0">Release-ZIP</a>
+      mit <code>gnome-extensions install …shell-extension.zip</code> installieren.
+    </p>
+  </section>
+
+  <footer>
+    Notification Badge · <a href="https://github.com/jfrintrop/notification-badge">github.com/jfrintrop/notification-badge</a><br>
+    Lizenz / License: GPL-2.0-or-later
+  </footer>
+
+</div>
+</body>
+</html>
