@@ -4,6 +4,7 @@
   "description": "Zeigt die Anzahl der Benachrichtigungen als farbiges Badge neben der Uhr. Das Aussehen (Theme) ist in den Einstellungen wählbar.",
   "shell-version": ["47", "48", "49", "50", "51"],
   "settings-schema": "org.gnome.shell.extensions.notification-badge",
+  "gettext-domain": "notification-badge",
   "url": "https://example.com/notification-badge",
   "version": 2
 }

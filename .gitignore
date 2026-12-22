@@ -5,6 +5,9 @@ schemas/gschemas.compiled
 *.shell-extension.zip
 *.zip
 
+# Kompilierte Übersetzungen (werden aus po/ via `make translations` erzeugt)
+locale/**/*.mo
+
 # Editor-/OS-Kram
 *~
 .DS_Store

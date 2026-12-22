@@ -6,34 +6,48 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as MessageTray from 'resource:///org/gnome/shell/ui/messageTray.js';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
-// Gemeinsame Grundmaße für die "Badge"-Themes (runder Kreis / Kapsel bei mehr Stellen).
-const BADGE_BASE =
-    'font-weight: bold;' +
-    'font-size: 11px;' +
-    'min-width: 18px;' +
-    'height: 18px;' +
-    'line-height: 18px;' +
-    'border-radius: 999px;' +
-    'text-align: center;' +
-    'padding: 0 5px;' +
-    'margin: 0 6px;';
+// Grundform des Badges. Einstellig -> echter Kreis: Breite = Höhe, KEIN seitliches
+// Padding (das St zur Breite addieren würde und so eine liegende Pille erzeugt).
+// Mehrstellig -> Kapsel: Seiten-Padding lässt die Form über die 18px hinaus wachsen.
+export function badgeShape(multiDigit) {
+    return 'font-weight: bold;' +
+        'font-size: 11px;' +
+        'min-width: 18px;' +
+        'border-radius: 999px;' +
+        'text-align: center;' +
+        'margin: 0 6px;' +
+        // Symmetrisches vertikales Padding zentriert die Ziffer zuverlässig
+        // (eine fixe height würde den Text in St oben ausrichten).
+        // Einstellig: kein Seiten-Padding -> Breite = min-width = Höhe -> Kreis.
+        // Mehrstellig: Seiten-Padding -> wächst zur Kapsel.
+        (multiDigit ? 'padding: 2px 6px;' : 'padding: 2px 0;');
+}
 
-// Auswählbare Themes. Schlüssel = gespeicherter Wert, Wert = Inline-CSS.
-export const THEMES = {
-    red:     BADGE_BASE + 'background-color: #ed2939; color: #ffffff;',
-    blue:    BADGE_BASE + 'background-color: #2d7ff9; color: #ffffff;',
-    green:   BADGE_BASE + 'background-color: #27ae60; color: #ffffff;',
-    orange:  BADGE_BASE + 'background-color: #f39c12; color: #ffffff;',
-    purple:  BADGE_BASE + 'background-color: #9b59b6; color: #ffffff;',
-    dark:    BADGE_BASE + 'background-color: #333333; color: #ffffff;',
-    light:   BADGE_BASE + 'background-color: #e6e6e6; color: #1a1a1a;',
-    outline: BADGE_BASE + 'background-color: transparent; color: #ed2939; border: 2px solid #ed2939;',
-    plain:   'font-weight: bold; font-size: 12px; margin: 0 6px; color: #ed2939;',
+// Farb-/Dekorationsteil je Theme (ohne Grundform). Schlüssel = gespeicherter Wert.
+export const THEME_COLORS = {
+    red:     'background-color: #ed2939; color: #ffffff;',
+    blue:    'background-color: #2d7ff9; color: #ffffff;',
+    green:   'background-color: #27ae60; color: #ffffff;',
+    orange:  'background-color: #f39c12; color: #ffffff;',
+    purple:  'background-color: #9b59b6; color: #ffffff;',
+    dark:    'background-color: #333333; color: #ffffff;',
+    light:   'background-color: #e6e6e6; color: #1a1a1a;',
 };
 
+// "plain" zeichnet kein Badge, sondern nur die farbige Zahl.
+export const PLAIN_STYLE = 'font-weight: bold; font-size: 12px; margin: 0 6px; color: #ed2939;';
+
 // Baut den Inline-Stil für eigene Farben (Theme "custom").
-export function customStyle(backgroundColor, textColor) {
-    return BADGE_BASE + `background-color: ${backgroundColor}; color: ${textColor};`;
+export function customStyle(backgroundColor, textColor, multiDigit = false) {
+    return badgeShape(multiDigit) + `background-color: ${backgroundColor}; color: ${textColor};`;
+}
+
+// Theme "outline" = nur Rand, transparenter Hintergrund. Nutzt dieselben Farb-Keys
+// wie "custom": Hintergrundfarbe wird zur Randfarbe, Textfarbe bleibt die Zahlfarbe.
+// So ergibt Hintergrund=Rot + Text=Weiß einen roten Rand mit weißer Ziffer.
+export function outlineStyle(borderColor, textColor, multiDigit = false) {
+    return badgeShape(multiDigit) +
+        `background-color: transparent; color: ${textColor}; border: 2px solid ${borderColor};`;
 }
 
 const MessageCounterIndicator = GObject.registerClass(
@@ -62,14 +76,25 @@ class MessageCounterIndicator extends St.Label {
     }
 
     // Setzt das gewählte Theme als Inline-Stil -> wirkt sofort, ohne Neuanmelden.
+    // Die Grundform hängt von der aktuellen Stellenzahl ab (Kreis vs. Kapsel).
     applyTheme() {
         const theme = this._settings.get_string('theme');
-        if (theme === 'custom') {
+        const multiDigit = this.text.length > 1;
+
+        if (theme === 'plain') {
+            this.set_style(PLAIN_STYLE);
+        } else if (theme === 'outline') {
+            this.set_style(outlineStyle(
+                this._settings.get_string('background-color'),
+                this._settings.get_string('text-color'),
+                multiDigit));
+        } else if (theme === 'custom') {
             this.set_style(customStyle(
                 this._settings.get_string('background-color'),
-                this._settings.get_string('text-color')));
+                this._settings.get_string('text-color'),
+                multiDigit));
         } else {
-            this.set_style(THEMES[theme] ?? THEMES.red);
+            this.set_style(badgeShape(multiDigit) + (THEME_COLORS[theme] ?? THEME_COLORS.red));
         }
     }
 
@@ -99,6 +124,8 @@ class MessageCounterIndicator extends St.Label {
         }
         this.text = count > 99 ? '99+' : String(count);
         this.visible = count > 0;
+        // Form (Kreis vs. Kapsel) hängt von der Stellenzahl ab -> Stil neu setzen.
+        this.applyTheme();
     }
 
     _onDestroy() {

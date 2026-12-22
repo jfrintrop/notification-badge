@@ -1,0 +1,103 @@
+# SOME DESCRIPTIVE TITLE.
+# This file is put in the public domain.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Notification Badge\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 00:28+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: prefs.js:28
+msgid "Red"
+msgstr ""
+
+#: prefs.js:29
+msgid "Blue"
+msgstr ""
+
+#: prefs.js:30
+msgid "Green"
+msgstr ""
+
+#: prefs.js:31
+msgid "Orange"
+msgstr ""
+
+#: prefs.js:32
+msgid "Purple"
+msgstr ""
+
+#: prefs.js:33
+msgid "Dark"
+msgstr ""
+
+#: prefs.js:34
+msgid "Light"
+msgstr ""
+
+#: prefs.js:35
+msgid "Outlined (border only)"
+msgstr ""
+
+#: prefs.js:36
+msgid "Number only (no circle)"
+msgstr ""
+
+#: prefs.js:37
+msgid "Custom (your own colors)"
+msgstr ""
+
+#: prefs.js:41
+msgid "Appearance"
+msgstr ""
+
+#: prefs.js:47
+msgid "Theme"
+msgstr ""
+
+#: prefs.js:48
+msgid "Choose how the badge looks. Changes apply instantly."
+msgstr ""
+
+#: prefs.js:56
+msgid "Badge theme"
+msgstr ""
+
+#: prefs.js:57
+msgid "Color and shape of the number"
+msgstr ""
+
+#: prefs.js:68
+msgid "Custom colors"
+msgstr ""
+
+#: prefs.js:69
+msgid ""
+"Used by the “Custom” and “Outlined” themes. Changing a color automatically "
+"switches to “Custom” — except when “Outlined” is selected."
+msgstr ""
+
+#: prefs.js:85
+msgid "Background color"
+msgstr ""
+
+#: prefs.js:86
+msgid "Color of the circle (the border color for “Outlined”)"
+msgstr ""
+
+#: prefs.js:104
+msgid "Text color"
+msgstr ""
+
+#: prefs.js:105
+msgid "Color of the number"
+msgstr ""
