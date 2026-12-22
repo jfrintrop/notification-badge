@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.notification-badge"
+          path="/org/gnome/shell/extensions/notification-badge/">
+    <key name="theme" type="s">
+      <default>'red'</default>
+      <summary>Badge-Theme</summary>
+      <description>Visuelles Aussehen des Benachrichtigungs-Badges</description>
+    </key>
+  </schema>
+</schemalist>

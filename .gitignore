@@ -1,0 +1,12 @@
+# Kompiliertes Schema (wird aus der .xml erzeugt)
+schemas/gschemas.compiled
+
+# Gebaute Pakete
+*.shell-extension.zip
+*.zip
+
+# Editor-/OS-Kram
+*~
+.DS_Store
+.idea/
+.vscode/
