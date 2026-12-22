@@ -6,5 +6,6 @@
   "settings-schema": "org.gnome.shell.extensions.notification-badge",
   "gettext-domain": "notification-badge",
   "url": "https://github.com/jfrintrop/notification-badge",
-  "version": 2
+  "version": 3,
+  "version-name": "1.0.0"
 }
