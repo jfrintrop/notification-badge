@@ -31,9 +31,14 @@ export const THEMES = {
     plain:   'font-weight: bold; font-size: 12px; margin: 0 6px; color: #ed2939;',
 };
 
+// Baut den Inline-Stil für eigene Farben (Theme "custom").
+export function customStyle(backgroundColor, textColor) {
+    return BADGE_BASE + `background-color: ${backgroundColor}; color: ${textColor};`;
+}
+
 const MessageCounterIndicator = GObject.registerClass(
 class MessageCounterIndicator extends St.Label {
-    _init(getTheme) {
+    _init(settings) {
         super._init({
             visible: false,
             y_expand: true,
@@ -41,7 +46,7 @@ class MessageCounterIndicator extends St.Label {
             style_class: 'notification-badge-label',
         });
 
-        this._getTheme = getTheme;
+        this._settings = settings;
         this._sources = new Map();
 
         this._traySignals = [
@@ -58,7 +63,14 @@ class MessageCounterIndicator extends St.Label {
 
     // Setzt das gewählte Theme als Inline-Stil -> wirkt sofort, ohne Neuanmelden.
     applyTheme() {
-        this.set_style(THEMES[this._getTheme()] ?? THEMES.red);
+        const theme = this._settings.get_string('theme');
+        if (theme === 'custom') {
+            this.set_style(customStyle(
+                this._settings.get_string('background-color'),
+                this._settings.get_string('text-color')));
+        } else {
+            this.set_style(THEMES[theme] ?? THEMES.red);
+        }
     }
 
     _onSourceAdded(tray, source) {
@@ -111,7 +123,7 @@ export default class NotificationBadgeExtension extends Extension {
         origPad.destroy();
 
         // Eigenen Zähler erzeugen.
-        this._indicator = new MessageCounterIndicator(() => this._settings.get_string('theme'));
+        this._indicator = new MessageCounterIndicator(this._settings);
         this._dateMenu._indicator = this._indicator;
 
         // Abstandshalter, der die Größe des Zählers spiegelt (damit die Uhr mittig bleibt).
@@ -126,17 +138,18 @@ export default class NotificationBadgeExtension extends Extension {
         this._layout.add_child(this._pad);
         this._layout.set_child_at_index(this._pad, 0);
 
-        // Live auf Theme-Wechsel in den Einstellungen reagieren.
-        this._settingsChangedId = this._settings.connect('changed::theme', () => {
-            this._indicator?.applyTheme();
-        });
+        // Live auf Theme- und Farbwechsel in den Einstellungen reagieren.
+        const reapply = () => this._indicator?.applyTheme();
+        this._settingsChangedIds = [
+            this._settings.connect('changed::theme', reapply),
+            this._settings.connect('changed::background-color', reapply),
+            this._settings.connect('changed::text-color', reapply),
+        ];
     }
 
     disable() {
-        if (this._settingsChangedId) {
-            this._settings.disconnect(this._settingsChangedId);
-            this._settingsChangedId = null;
-        }
+        this._settingsChangedIds?.forEach(id => this._settings.disconnect(id));
+        this._settingsChangedIds = null;
 
         const curPad = this._layout.get_children()[0];
         this._layout.remove_child(curPad);

@@ -5,5 +5,5 @@
   "shell-version": ["47", "48", "49", "50", "51"],
   "settings-schema": "org.gnome.shell.extensions.notification-badge",
   "url": "https://example.com/notification-badge",
-  "version": 1
+  "version": 2
 }

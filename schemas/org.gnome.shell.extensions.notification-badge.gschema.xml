@@ -5,7 +5,17 @@
     <key name="theme" type="s">
       <default>'red'</default>
       <summary>Badge-Theme</summary>
-      <description>Visuelles Aussehen des Benachrichtigungs-Badges</description>
+      <description>Visuelles Aussehen des Benachrichtigungs-Badges. 'custom' nutzt die eigenen Farben.</description>
+    </key>
+    <key name="background-color" type="s">
+      <default>'rgb(237,41,57)'</default>
+      <summary>Eigene Hintergrundfarbe</summary>
+      <description>Hintergrundfarbe des Badges beim Theme 'custom' (CSS-Farbe, z. B. rgb(237,41,57)).</description>
+    </key>
+    <key name="text-color" type="s">
+      <default>'rgb(255,255,255)'</default>
+      <summary>Eigene Textfarbe</summary>
+      <description>Farbe der Zahl beim Theme 'custom' (CSS-Farbe, z. B. rgb(255,255,255)).</description>
     </key>
   </schema>
 </schemalist>
