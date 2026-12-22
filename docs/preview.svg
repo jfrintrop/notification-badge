@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" font-family="DejaVu Sans, Cantarell, sans-serif">
+  <rect width="1000" height="430" rx="16" fill="#f5f5f7"/>
+
+  <!-- Nachbau der oberen Leiste -->
+  <rect x="40" y="40" width="920" height="64" rx="12" fill="#2b2b2b"/>
+  <text x="470" y="80" text-anchor="middle" fill="#e9e9e9" font-size="22">23. Dez   00:00</text>
+  <!-- Rotes Badge neben der Uhr -->
+  <circle cx="600" cy="72" r="15" fill="#ed2939"/>
+  <text x="600" y="79" text-anchor="middle" fill="#ffffff" font-size="17" font-weight="bold">3</text>
+
+  <text x="500" y="140" text-anchor="middle" fill="#666666" font-size="16">Benachrichtigungs-Badge neben der Uhr</text>
+
+  <!-- Themes -->
+  <text x="60" y="195" fill="#333333" font-size="19" font-weight="bold">Verfügbare Themes</text>
+
+  <!-- red -->
+  <circle cx="90" cy="250" r="16" fill="#ed2939"/>
+  <text x="90" y="257" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="bold">3</text>
+  <text x="90" y="300" text-anchor="middle" fill="#555555" font-size="13">Rot</text>
+
+  <!-- blue -->
+  <circle cx="190" cy="250" r="16" fill="#2d7ff9"/>
+  <text x="190" y="257" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="bold">3</text>
+  <text x="190" y="300" text-anchor="middle" fill="#555555" font-size="13">Blau</text>
+
+  <!-- green -->
+  <circle cx="290" cy="250" r="16" fill="#27ae60"/>
+  <text x="290" y="257" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="bold">3</text>
+  <text x="290" y="300" text-anchor="middle" fill="#555555" font-size="13">Grün</text>
+
+  <!-- orange -->
+  <circle cx="390" cy="250" r="16" fill="#f39c12"/>
+  <text x="390" y="257" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="bold">3</text>
+  <text x="390" y="300" text-anchor="middle" fill="#555555" font-size="13">Orange</text>
+
+  <!-- purple -->
+  <circle cx="490" cy="250" r="16" fill="#9b59b6"/>
+  <text x="490" y="257" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="bold">3</text>
+  <text x="490" y="300" text-anchor="middle" fill="#555555" font-size="13">Lila</text>
+
+  <!-- dark -->
+  <circle cx="590" cy="250" r="16" fill="#333333"/>
+  <text x="590" y="257" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="bold">3</text>
+  <text x="590" y="300" text-anchor="middle" fill="#555555" font-size="13">Dunkel</text>
+
+  <!-- light -->
+  <circle cx="690" cy="250" r="16" fill="#e6e6e6"/>
+  <text x="690" y="257" text-anchor="middle" fill="#1a1a1a" font-size="18" font-weight="bold">3</text>
+  <text x="690" y="300" text-anchor="middle" fill="#555555" font-size="13">Hell</text>
+
+  <!-- outline -->
+  <circle cx="790" cy="250" r="16" fill="none" stroke="#ed2939" stroke-width="2"/>
+  <text x="790" y="257" text-anchor="middle" fill="#ed2939" font-size="18" font-weight="bold">3</text>
+  <text x="790" y="300" text-anchor="middle" fill="#555555" font-size="13">Umrandet</text>
+
+  <!-- plain -->
+  <text x="890" y="257" text-anchor="middle" fill="#ed2939" font-size="18" font-weight="bold">3</text>
+  <text x="890" y="300" text-anchor="middle" fill="#555555" font-size="13">Nur Zahl</text>
+
+  <!-- custom -->
+  <text x="500" y="360" text-anchor="middle" fill="#888888" font-size="13">… sowie „Benutzerdefiniert“ mit frei wählbarer Hintergrund- und Textfarbe.</text>
+</svg>
